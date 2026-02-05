@@ -77,4 +77,5 @@ I wanted a place where I could experiment, showcase my work, and provide an inte
 
 ## 👤 Author
 
-Your Name – Your GitHub
+Eugene Ogutu
+Github: https://github.com/C10H12O2
