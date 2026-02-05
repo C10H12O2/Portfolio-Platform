@@ -12,6 +12,18 @@ function App() {
     setProjects((prev) => [...prev, project]);
   };
 
+  const deleteProject = (id) => {
+    setProjects((prev) => prev.filter(project => project.id !== id));
+  };
+
+  const editProject = (updatedProject) => {
+    setProjects((prev) =>
+      prev.map((project) =>
+        project.id === updatedProject.id ? updatedProject : project
+      )
+    );
+  };
+
   const filteredProjects = projects.filter((project) =>
     project.title.toLowerCase().includes(searchTerm.toLowerCase())
   );
@@ -23,16 +35,6 @@ function App() {
       <main className="main-content">
         <section className="add-project-section">
           <AddProjectForm onAddProject={addProject} />
-        </section>
-
-        <section className="search-section">
-          <input
-            type="text"
-            placeholder="Search Projects..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="search-input"
-          />
         </section>
 
         <section className="projects-section">
