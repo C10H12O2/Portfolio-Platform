@@ -20,14 +20,24 @@ function App() {
     <div className="app">
       <Header onSearch={setSearchTerm} />
 
-      <section className="hero">
-        <h1>Creative Portfolio</h1>
-        <p>Explore our projects and see what we’ve been building.</p>
-      </section>
-
       <main className="main-content">
-        <AddProjectForm onAddProject={addProject} />
-        <ProjectList projects={filteredProjects} />
+        <section className="add-project-section">
+          <AddProjectForm onAddProject={addProject} />
+        </section>
+
+        <section className="search-section">
+          <input
+            type="text"
+            placeholder="Search Projects..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="search-input"
+          />
+        </section>
+
+        <section className="projects-section">
+          <ProjectList projects={filteredProjects} />
+        </section>
       </main>
     </div>
   );
