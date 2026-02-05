@@ -3,6 +3,8 @@ import Header from "./components/Header";
 import ProjectList from "./components/ProjectList";
 import AddProjectForm from "./components/AddProjectForm";
 import "./App.css";
+import About from "./components/About";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 function App() {
   const [projects, setProjects] = useState([]);
@@ -29,19 +31,35 @@ function App() {
   );
 
   return (
-    <div className="app">
-      <Header onSearch={setSearchTerm} />
+    <Router>
+      <div className="app">
+        <Header onSearch={setSearchTerm} />
 
-      <main className="main-content">
-        <section className="add-project-section">
-          <AddProjectForm onAddProject={addProject} />
-        </section>
+        <main className="main-content">
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <>
+                  <section className="add-project-section">
+                    <AddProjectForm onAddProject={addProject} />
+                  </section>
 
-        <section className="projects-section">
-          <ProjectList projects={filteredProjects} />
-        </section>
-      </main>
-    </div>
+                  <section className="projects-section">
+                    <ProjectList
+                      projects={filteredProjects}
+                      onDelete={deleteProject}
+                      onEdit={editProject}
+                    />
+                  </section>
+                </>
+              }
+            />
+            <Route path="/about" element={<About />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
   );
 }
 
